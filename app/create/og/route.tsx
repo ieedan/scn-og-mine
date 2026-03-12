@@ -365,6 +365,10 @@ export async function GET(request: Request) {
 									<path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path>
 								</svg>
 							)}
+							{config.iconLibrary === "remixicon" && (
+								<svg xmlns="http://www.w3.org/2000/svg" width={16}
+								height={16} viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 6 }}><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>
+							)}
 						</div>
 
 						{/* Badge */}
