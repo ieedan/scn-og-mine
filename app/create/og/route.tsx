@@ -42,7 +42,6 @@ export async function GET(request: Request) {
 
 	const config = getDesignSystemFromParams(searchParams);
 
-	// Text content for font subsetting
 	const displayText = `${title}${description}Aa`;
 
 	const font = getFont(config.font);
