@@ -1,6 +1,7 @@
 // Adapted from https://github.com/shadcn-ui/ui/tree/main/apps/v4/registry/config.ts
 
-import { iconLibraries, type IconLibrary, type IconLibraryName } from "./icon-libraries";
+import { iconLibraries, type IconLibraryName } from "./icon-libraries";
+import { decodePreset, DEFAULT_PRESET_CONFIG } from "shadcn-svelte/preset";
 import { z } from "zod";
 
 import { fonts } from "./fonts";
@@ -122,14 +123,7 @@ export function getIconLibrary(name: IconLibraryName) {
 }
 
 export function getDesignSystemFromParams(params: URLSearchParams) {
-	return designSystemConfigSchema.parse({
-		style: params.get("style") ?? undefined,
-		iconLibrary: params.get("iconLibrary") ?? undefined,
-		baseColor: params.get("baseColor") ?? undefined,
-		theme: params.get("theme") ?? undefined,
-		font: params.get("font") ?? undefined,
-		menuAccent: params.get("menuAccent") ?? undefined,
-		menuColor: params.get("menuColor") ?? undefined,
-		radius: params.get("radius") ?? undefined,
-	});
+	const config = decodePreset(params.get("style") ?? "a0");
+	if (!config) return DEFAULT_PRESET_CONFIG;
+	return config;
 }
