@@ -8,8 +8,6 @@ import { fonts } from "./fonts";
 import { STYLES, type Style } from "./styles";
 import { BASE_THEMES, convertCssVarsToHex, THEMES, type BaseTheme, type Theme } from "./themes";
 
-const SHADCN_VERSION = "latest";
-
 export type StyleName = Style;
 export type ThemeName = Theme["name"];
 export type BaseColorName = BaseTheme["name"];

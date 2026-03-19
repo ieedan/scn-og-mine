@@ -1094,7 +1094,7 @@ export function convertCssVarsToHex<T extends Theme | BaseTheme>(theme: T): T {
 	const newTheme = { ...theme };
 	for (const key in theme.cssVars.light) {
 		try {
-			// @ts-ignore
+			// @ts-expect-error — colorizr convert() return type is wider than CSS var tuple literals
             newTheme.cssVars.light[key as keyof typeof newTheme.cssVars.light] = convert(
                 newTheme.cssVars.light[key as keyof typeof newTheme.cssVars.light],
                 "hex"
@@ -1105,7 +1105,7 @@ export function convertCssVarsToHex<T extends Theme | BaseTheme>(theme: T): T {
 	}
 	for (const key in newTheme.cssVars.dark) {
 		try {
-			// @ts-ignore
+			// @ts-expect-error — colorizr convert() return type is wider than CSS var tuple literals
             newTheme.cssVars.dark[key as keyof typeof newTheme.cssVars.dark] = convert(
                 newTheme.cssVars.dark[key as keyof typeof newTheme.cssVars.dark],
                 "hex"

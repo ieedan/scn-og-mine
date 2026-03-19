@@ -4,7 +4,6 @@ import {
 	getFont,
 	getRadius,
 	getTheme,
-	type FontValue,
 } from "@/lib/design-system";
 import { ImageResponse } from "next/og";
 
