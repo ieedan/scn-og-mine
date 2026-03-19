@@ -1,13 +1,15 @@
 export const fonts = [
 	{
-		name: "font-geist-sans",
+		name: "font-geist",
 		title: "Geist",
 		type: "registry:font",
 		font: {
 			family: "'Geist Variable', sans-serif",
-			cssImport: '@import "@fontsource-variable/geist/index.css";',
+			provider: "google",
 			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/geist"],
+			subsets: ["latin"],
+			import: "Geist",
+			dependency: "@fontsource-variable/geist",
 		},
 	},
 	{
@@ -16,9 +18,11 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'Inter Variable', sans-serif",
-			cssImport: '@import "@fontsource-variable/inter/index.css";',
+			provider: "google",
 			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/inter"],
+			subsets: ["latin"],
+			import: "Inter",
+			dependency: "@fontsource-variable/inter",
 		},
 	},
 	{
@@ -27,9 +31,10 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'Noto Sans Variable', sans-serif",
-			cssImport: '@import "@fontsource-variable/noto-sans/index.css";',
+			provider: "google",
 			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/noto-sans"],
+			import: "Noto_Sans",
+			dependency: "@fontsource-variable/noto-sans",
 		},
 	},
 	{
@@ -38,9 +43,10 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'Nunito Sans Variable', sans-serif",
-			cssImport: '@import "@fontsource-variable/nunito-sans/index.css";',
+			provider: "google",
 			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/nunito-sans"],
+			import: "Nunito_Sans",
+			dependency: "@fontsource-variable/nunito-sans",
 		},
 	},
 	{
@@ -49,9 +55,11 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'Figtree Variable', sans-serif",
-			cssImport: '@import "@fontsource-variable/figtree/index.css";',
+			provider: "google",
 			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/figtree"],
+			subsets: ["latin"],
+			import: "Figtree",
+			dependency: "@fontsource-variable/figtree",
 		},
 	},
 	{
@@ -60,9 +68,11 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'Roboto Variable', sans-serif",
-			cssImport: '@import "@fontsource-variable/roboto/index.css";',
+			provider: "google",
 			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/roboto"],
+			subsets: ["latin"],
+			import: "Roboto",
+			dependency: "@fontsource-variable/roboto",
 		},
 	},
 	{
@@ -71,9 +81,11 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'Raleway Variable', sans-serif",
-			cssImport: '@import "@fontsource-variable/raleway/index.css";',
+			provider: "google",
 			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/raleway"],
+			subsets: ["latin"],
+			import: "Raleway",
+			dependency: "@fontsource-variable/raleway",
 		},
 	},
 	{
@@ -82,9 +94,11 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'DM Sans Variable', sans-serif",
-			cssImport: '@import "@fontsource-variable/dm-sans/index.css";',
+			provider: "google",
 			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/dm-sans"],
+			subsets: ["latin"],
+			import: "DM_Sans",
+			dependency: "@fontsource-variable/dm-sans",
 		},
 	},
 	{
@@ -93,9 +107,11 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'Public Sans Variable', sans-serif",
-			cssImport: '@import "@fontsource-variable/public-sans/index.css";',
+			provider: "google",
 			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/public-sans"],
+			subsets: ["latin"],
+			import: "Public_Sans",
+			dependency: "@fontsource-variable/public-sans",
 		},
 	},
 	{
@@ -104,9 +120,11 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'Outfit Variable', sans-serif",
-			cssImport: '@import "@fontsource-variable/outfit/index.css";',
+			provider: "google",
 			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/outfit"],
+			subsets: ["latin"],
+			import: "Outfit",
+			dependency: "@fontsource-variable/outfit",
 		},
 	},
 	{
@@ -115,9 +133,11 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'JetBrains Mono Variable', monospace",
-			cssImport: '@import "@fontsource-variable/jetbrains-mono/index.css";',
-			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/jetbrains-mono"],
+			provider: "google",
+			variable: "--font-mono",
+			subsets: ["latin"],
+			import: "JetBrains_Mono",
+			dependency: "@fontsource-variable/jetbrains-mono",
 		},
 	},
 	{
@@ -126,9 +146,76 @@ export const fonts = [
 		type: "registry:font",
 		font: {
 			family: "'Geist Mono Variable', monospace",
-			cssImport: '@import "@fontsource-variable/geist-mono/index.css";',
-			variable: "--font-sans",
-			dependencies: ["@fontsource-variable/geist-mono"],
+			provider: "google",
+			variable: "--font-mono",
+			subsets: ["latin"],
+			import: "Geist_Mono",
+			dependency: "@fontsource-variable/geist-mono",
+		},
+	},
+	{
+		name: "font-noto-serif",
+		title: "Noto Serif",
+		type: "registry:font",
+		font: {
+			family: "'Noto Serif Variable', serif",
+			provider: "google",
+			variable: "--font-serif",
+			subsets: ["latin"],
+			import: "Noto_Serif",
+			dependency: "@fontsource-variable/noto-serif",
+		},
+	},
+	{
+		name: "font-roboto-slab",
+		title: "Roboto Slab",
+		type: "registry:font",
+		font: {
+			family: "'Roboto Slab Variable', serif",
+			provider: "google",
+			variable: "--font-serif",
+			subsets: ["latin"],
+			import: "Roboto_Slab",
+			dependency: "@fontsource-variable/roboto-slab",
+		},
+	},
+	{
+		name: "font-merriweather",
+		title: "Merriweather",
+		type: "registry:font",
+		font: {
+			family: "'Merriweather Variable', serif",
+			provider: "google",
+			variable: "--font-serif",
+			subsets: ["latin"],
+			import: "Merriweather",
+			dependency: "@fontsource-variable/merriweather",
+		},
+	},
+	{
+		name: "font-lora",
+		title: "Lora",
+		type: "registry:font",
+		font: {
+			family: "'Lora Variable', serif",
+			provider: "google",
+			variable: "--font-serif",
+			subsets: ["latin"],
+			import: "Lora",
+			dependency: "@fontsource-variable/lora",
+		},
+	},
+	{
+		name: "font-playfair-display",
+		title: "Playfair Display",
+		type: "registry:font",
+		font: {
+			family: "'Playfair Display Variable', serif",
+			provider: "google",
+			variable: "--font-serif",
+			subsets: ["latin"],
+			import: "Playfair_Display",
+			dependency: "@fontsource-variable/playfair-display",
 		},
 	},
 ];

@@ -123,7 +123,7 @@ export function getIconLibrary(name: IconLibraryName) {
 }
 
 export function getDesignSystemFromParams(params: URLSearchParams) {
-	const config = decodePreset(params.get("style") ?? "a0");
+	const config = decodePreset(params.get("preset") ?? "a0");
 	if (!config) return DEFAULT_PRESET_CONFIG;
 	return config;
 }
