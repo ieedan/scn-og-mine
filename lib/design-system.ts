@@ -53,6 +53,7 @@ export const designSystemConfigSchema = z
 		baseColor: z.enum(BASE_THEMES.map((c) => c.name)).default("neutral"),
 		theme: z.enum(THEMES.map((t) => t.name)).default("neutral"),
 		font: z.enum(fontValues).default("inter"),
+		fontHeading: z.enum(fontValues).default("inter"),
 		menuAccent: z
 			.enum(MENU_ACCENTS.map((a) => a.value) as [MenuAccentValue, ...MenuAccentValue[]])
 			.default("subtle"),

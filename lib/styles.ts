@@ -24,6 +24,11 @@ export const STYLES = [
 		title: "Mira",
 		description: "Compact. Made for dense interfaces.",
 	},
+	{
+		name: "luma",
+		title: "Luma",
+		description: "Rounded geometry. Soft elevation. Breathable layouts.",
+	},
 ] as const;
 
 export type Style = (typeof STYLES)[number]['name'];

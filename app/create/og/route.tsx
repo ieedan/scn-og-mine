@@ -41,7 +41,9 @@ export async function GET(request: Request) {
 
 	const config = getDesignSystemFromParams(searchParams);
 
-	const displayText = `${title}${description}Aa`;
+	const ogCardText =
+		"Contribution HistoryLast 6 months of activity+12% vs last monthDecJanFebMarAprMayUPCOMINGMay 25, 2024$1,000 scheduledAUTO-SAVE PLANAcceleratedRecurring weeklyView Full Report";
+	const displayText = `${title}${description}${ogCardText}Aa0123456789%,$`;
 
 	const font = getFont(config.font);
 	const baseColor = getBaseColor(config.baseColor);
@@ -68,6 +70,7 @@ export async function GET(request: Request) {
 		foreground: string;
 		radius: string;
 		border: string;
+		"chart-2": string;
 	}> = {
 		...baseColor?.cssVars.dark,
 		...theme?.cssVars.dark,
@@ -83,6 +86,7 @@ export async function GET(request: Request) {
 		mira: 16,
 		maia: 24,
 		lyra: 16,
+		luma: 24,
 	};
 	const padding = stylePadding[config.style] ?? 24;
 
@@ -150,6 +154,14 @@ export async function GET(request: Request) {
 			footerBorderTop: false,
 			headerGap: 4,
 		},
+		luma: {
+			borderRadius: radius["2xl"],
+			verticalPadding: 24,
+			gap: 20,
+			footerBg: darkTheme.card,
+			footerBorderTop: false,
+			headerGap: 6,
+		},
 	}[config.style] ?? {
 		borderRadius: radius["xl"],
 		verticalPadding: 24,
@@ -159,11 +171,26 @@ export async function GET(request: Request) {
 		headerGap: 4,
 	};
 
-	// Card dimensions and positioning
-	const cardWidth = 320;
-	const cardHeight = 420;
+	// Card dimensions and positioning (contribution-history style preview)
+	const cardWidth = 332;
+	const cardHeight = 468;
 	const cardX = 1200 - 64 - 24 - cardWidth; // Right-align within border with margin
 	const cardY = (628 - cardHeight) / 2; // Vertically center
+
+	const chartRows = [
+		{ month: "Dec", amount: 800 },
+		{ month: "Jan", amount: 1100 },
+		{ month: "Feb", amount: 900 },
+		{ month: "Mar", amount: 1300 },
+		{ month: "Apr", amount: 750 },
+		{ month: "May", amount: 1400 },
+	] as const;
+	const chartMax = Math.max(...chartRows.map((r) => r.amount));
+	const chartAreaH = 108;
+	const barMaxH = 96;
+	const barFill = darkTheme["chart-2"] ?? darkTheme.primary ?? "#888888";
+	const itemRadius = radius["md"];
+	const barRadius = Math.min(6, Math.max(0, baseRadiusPx));
 
 	// Get the Google Font name (handles Geist -> Inter, Geist Mono -> JetBrains Mono)
 	const googleFontName = getGoogleFontName(font.title);
@@ -203,9 +230,9 @@ export async function GET(request: Request) {
 					}}
 				/>
 
-				{/* Observability Card */}
+				{/* Contribution history preview card (mirrors shadcn preview-02 block; bars are hard-coded for OG) */}
 				<div
-					tw="absolute flex flex-col overflow-hidden"
+					tw="absolute flex flex-col"
 					style={{
 						left: cardX,
 						top: cardY,
@@ -214,175 +241,206 @@ export async function GET(request: Request) {
 						backgroundColor: darkTheme.card,
 						borderRadius: cardStyle.borderRadius,
 						border: `1px solid ${darkTheme.border}`,
+						padding,
+						boxSizing: "border-box",
 					}}
 				>
-					{/* Image container with overlay */}
-					<div tw="relative flex" style={{ width: cardWidth, height: 160 }}>
-						{/* eslint-disable-next-line @next/next/no-img-element */}
-						<img
-							src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=400&auto=format&fit=crop"
-							alt=""
-							tw="absolute"
-							style={{
-								width: cardWidth,
-								height: 160,
-								objectFit: "cover",
-								filter: "grayscale(100%) brightness(0.6)",
-								borderTopLeftRadius: cardStyle.borderRadius,
-								borderTopRightRadius: cardStyle.borderRadius,
-							}}
-						/>
-						{/* Primary color overlay */}
-						<div
-							tw="absolute"
-							style={{
-								width: cardWidth,
-								height: 160,
-								backgroundColor: darkTheme.primary,
-								opacity: 0.5,
-								mixBlendMode: "color",
-								borderTopLeftRadius: cardStyle.borderRadius,
-								borderTopRightRadius: cardStyle.borderRadius,
-							}}
-						/>
-					</div>
-
-					{/* Card Header */}
-					<div tw="flex flex-col" style={{ padding: padding, paddingBottom: 0 }}>
-						<div
-							tw="flex"
-							style={{
-								fontSize: 18,
-								fontWeight: 600,
-								color: darkTheme["card-foreground"],
-								lineHeight: 1.3,
-							}}
-						>
-							Observability Plus is replacing Monitoring
+					<div tw="flex flex-row items-start" style={{ gap: 12 }}>
+						<div tw="flex flex-col" style={{ flex: 1, minWidth: 0 }}>
+							<div
+								style={{
+									fontSize: 17,
+									fontWeight: 600,
+									color: darkTheme["card-foreground"],
+									lineHeight: 1.25,
+									letterSpacing: "-0.02em",
+								}}
+							>
+								Contribution History
+							</div>
+							<div
+								style={{
+									fontSize: 12,
+									color: darkTheme["muted-foreground"],
+									marginTop: cardStyle.headerGap,
+									lineHeight: 1.4,
+								}}
+							>
+								Last 6 months of activity
+							</div>
 						</div>
 						<div
-							tw="flex"
-							style={{
-								fontSize: 13,
-								color: darkTheme["muted-foreground"],
-								marginTop: cardStyle.headerGap,
-								lineHeight: 1.5,
-							}}
-						>
-							Switch to the improved way to explore your data, with natural language.
-						</div>
-					</div>
-
-					{/* Card Footer */}
-					<div
-						tw="flex flex-row items-center"
-						style={{
-							padding: padding,
-							marginTop: "auto",
-							backgroundColor: cardStyle.footerBg,
-							borderTop: cardStyle.footerBorderTop ? `1px solid ${darkTheme.border}` : "none",
-							borderBottomLeftRadius: cardStyle.borderRadius,
-							borderBottomRightRadius: cardStyle.borderRadius,
-						}}
-					>
-						{/* Button */}
-						<div
-							tw="flex items-center justify-center"
-							style={{
-								backgroundColor: darkTheme.primary,
-								color: darkTheme["primary-foreground"],
-								borderRadius: radius["md"],
-								padding: "8px 14px",
-								fontSize: 13,
-								fontWeight: 500,
-							}}
-						>
-							Create Query
-							{/* Plus icon */}
-							{config.iconLibrary === "lucide" && (
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									width={16}
-									height={16}
-									style={{ marginLeft: 6 }}
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								>
-									<path d="M5 12h14"></path>
-									<path d="M12 5v14"></path>
-								</svg>
-							)}
-							{config.iconLibrary === "hugeicons" && (
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									viewBox="0 0 24 24"
-									width={16}
-									height={16}
-									style={{ marginLeft: 6 }}
-									color="currentColor"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="1.5"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								>
-									<path d="M12 4V20M20 12H4" />
-								</svg>
-							)}
-							{config.iconLibrary === "tabler" && (
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									width={16}
-									height={16}
-									style={{ marginLeft: 6 }}
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								>
-									<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-									<path d="M12 5l0 14" />
-									<path d="M5 12l14 0" />
-								</svg>
-							)}
-							{config.iconLibrary === "phosphor" && (
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									width={16}
-									height={16}
-									style={{ marginLeft: 6 }}
-									fill="currentColor"
-									viewBox="0 0 256 256"
-								>
-									<path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path>
-								</svg>
-							)}
-							{config.iconLibrary === "remixicon" && (
-								<svg xmlns="http://www.w3.org/2000/svg" width={16}
-								height={16} viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 6 }}><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path></svg>
-							)}
-						</div>
-
-						{/* Badge */}
-						<div
-							tw="flex items-center justify-center"
+							tw="flex items-center shrink-0"
 							style={{
 								backgroundColor: darkTheme.secondary,
 								color: darkTheme["secondary-foreground"],
-								borderRadius: radius["md"],
-								padding: "4px 10px",
-								fontSize: 12,
+								borderRadius: 9999,
+								padding: "5px 10px",
+								fontSize: 11,
 								fontWeight: 500,
-								marginLeft: "auto",
+								lineHeight: 1.2,
+								whiteSpace: "nowrap",
 							}}
 						>
-							Warning
+							+12% vs last month
+						</div>
+					</div>
+
+					<div
+						tw="flex flex-row items-end"
+						style={{
+							marginTop: cardStyle.gap,
+							height: chartAreaH,
+							width: "100%",
+							gap: 6,
+						}}
+					>
+						{chartRows.map((row) => {
+							const h = Math.round((row.amount / chartMax) * barMaxH);
+							return (
+								<div
+									key={row.month}
+									tw="flex flex-col items-center"
+									style={{ flex: 1, height: "100%", minWidth: 0 }}
+								>
+									<div
+										tw="flex flex-col justify-end items-center"
+										style={{
+											width: "100%",
+											flex: 1,
+										}}
+									>
+										<div
+											style={{
+												width: "100%",
+												maxWidth: 40,
+												height: h,
+												backgroundColor: barFill,
+												borderTopLeftRadius: barRadius,
+												borderTopRightRadius: barRadius,
+											}}
+										/>
+									</div>
+									<div
+										style={{
+											fontSize: 10,
+											fontWeight: 500,
+											color: darkTheme["muted-foreground"],
+											marginTop: 8,
+										}}
+									>
+										{row.month}
+									</div>
+								</div>
+							);
+						})}
+					</div>
+
+					<div tw="flex flex-row" style={{ marginTop: cardStyle.gap, gap: 12, width: "100%" }}>
+						<div
+							tw="flex flex-col"
+							style={{
+								flex: 1,
+								backgroundColor: darkTheme.muted,
+								borderRadius: itemRadius,
+								padding: "12px 14px",
+								minWidth: 0,
+							}}
+						>
+							<div
+								style={{
+									fontSize: 10,
+									fontWeight: 600,
+									letterSpacing: "0.08em",
+									color: darkTheme["muted-foreground"],
+									textTransform: "uppercase",
+									lineHeight: 1.2,
+								}}
+							>
+								Upcoming
+							</div>
+							<div
+								style={{
+									fontSize: 16,
+									fontWeight: 600,
+									color: darkTheme["card-foreground"],
+									marginTop: 6,
+									lineHeight: 1.25,
+								}}
+							>
+								May 25, 2024
+							</div>
+							<div
+								style={{
+									fontSize: 12,
+									color: darkTheme["muted-foreground"],
+									marginTop: 4,
+									lineHeight: 1.35,
+								}}
+							>
+								$1,000 scheduled
+							</div>
+						</div>
+						<div
+							tw="flex flex-col"
+							style={{
+								flex: 1,
+								backgroundColor: darkTheme.muted,
+								borderRadius: itemRadius,
+								padding: "12px 14px",
+								minWidth: 0,
+							}}
+						>
+							<div
+								style={{
+									fontSize: 10,
+									fontWeight: 600,
+									letterSpacing: "0.08em",
+									color: darkTheme["muted-foreground"],
+									textTransform: "uppercase",
+									lineHeight: 1.2,
+								}}
+							>
+								Auto-Save Plan
+							</div>
+							<div
+								style={{
+									fontSize: 16,
+									fontWeight: 600,
+									color: darkTheme["card-foreground"],
+									marginTop: 6,
+									lineHeight: 1.25,
+								}}
+							>
+								Accelerated
+							</div>
+							<div
+								style={{
+									fontSize: 12,
+									color: darkTheme["muted-foreground"],
+									marginTop: 4,
+									lineHeight: 1.35,
+								}}
+							>
+								Recurring weekly
+							</div>
+						</div>
+					</div>
+
+					<div tw="flex flex-col" style={{ marginTop: "auto", paddingTop: cardStyle.gap }}>
+						<div
+							tw="flex items-center justify-center w-full"
+							style={{
+								backgroundColor: darkTheme.primary,
+								color: darkTheme["primary-foreground"],
+								borderRadius: 9999,
+								padding: "11px 16px",
+								fontSize: 13,
+								fontWeight: 500,
+								lineHeight: 1.2,
+							}}
+						>
+							View Full Report
 						</div>
 					</div>
 				</div>

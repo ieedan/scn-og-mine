@@ -7,7 +7,10 @@
     "node": ">=20.9.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["@tailwindcss/oxide", "sharp"]
+    "onlyBuiltDependencies": [
+      "@tailwindcss/oxide",
+      "sharp"
+    ]
   },
   "scripts": {
     "dev": "next dev --turbopack",
@@ -20,7 +23,7 @@
     "next": "^16.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "shadcn-svelte": "^1.2.0",
+    "shadcn-svelte": "^1.2.6",
     "zod": "^4.2.1"
   },
   "devDependencies": {
