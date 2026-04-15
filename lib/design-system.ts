@@ -80,6 +80,7 @@ export const DEFAULT_CONFIG: DesignSystemConfig = {
 	menuAccent: "subtle",
 	menuColor: "default",
 	radius: "default",
+	fontHeading: "inherit",
 };
 
 export function getThemesForBaseColor(baseColorName: string) {
