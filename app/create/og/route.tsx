@@ -191,6 +191,8 @@ export async function GET(request: Request) {
 	const barFill = darkTheme["chart-2"] ?? darkTheme.primary ?? "#888888";
 	const itemRadius = radius["md"];
 	const barRadius = Math.min(6, Math.max(0, baseRadiusPx));
+	// Pill controls (badge, full-width CTA): use largest theme radius so corners scale with preset
+	const pillRadius = baseRadiusPx === 0 ? 0 : radius["4xl"];
 
 	// Get the Google Font name (handles Geist -> Inter, Geist Mono -> JetBrains Mono)
 	const googleFontName = getGoogleFontName(font.title);
@@ -274,7 +276,7 @@ export async function GET(request: Request) {
 							style={{
 								backgroundColor: darkTheme.secondary,
 								color: darkTheme["secondary-foreground"],
-								borderRadius: 9999,
+								borderRadius: pillRadius,
 								padding: "5px 10px",
 								fontSize: 11,
 								fontWeight: 500,
@@ -433,7 +435,7 @@ export async function GET(request: Request) {
 							style={{
 								backgroundColor: darkTheme.primary,
 								color: darkTheme["primary-foreground"],
-								borderRadius: 9999,
+								borderRadius: pillRadius,
 								padding: "11px 16px",
 								fontSize: 13,
 								fontWeight: 500,
